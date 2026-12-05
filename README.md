@@ -36,6 +36,35 @@ open /Applications/Keyfold.app
 
 自行建置預設是 Ad-hoc 簽章，重新編譯後權限會失效，見[簽章與權限失效](#簽章與權限失效)。
 
+## 解除安裝
+
+Keyfold 不建快取、沒有背景服務、不連網，留在系統裡的只有下列項目：
+
+| 項目 | 位置 |
+|---|---|
+| App | `/Applications/Keyfold.app` |
+| 權限 | 「輔助使用」與「輸入監控」清單裡的 Keyfold |
+| 設定檔（你的片段） | `~/.config/keyfold/` |
+| Menu Bar 圖示位置（macOS 自動記錄） | `~/Library/Preferences/local.keyfold.plist` |
+| 防止重複啟動的鎖定檔 | `$TMPDIR/keyfold.lock` |
+
+在終端機依序執行。設定檔裡是你的片段，要保留就先備份：
+
+```sh
+osascript -e 'quit app "Keyfold"'           # 結束 Keyfold
+rm -rf /Applications/Keyfold.app            # 刪除 App
+tccutil reset Accessibility local.keyfold   # 移除「輔助使用」權限
+tccutil reset ListenEvent local.keyfold     # 移除「輸入監控」權限
+rm -rf ~/.config/keyfold                    # 刪除設定檔
+defaults delete local.keyfold               # 刪除 Menu Bar 圖示位置
+rm -f ~/Library/Preferences/local.keyfold.plist   # defaults delete 後會留下空檔
+rm -f "$TMPDIR/keyfold.lock"                # 刪除鎖定檔
+```
+
+- 不用終端機的話：從 Menu Bar 選「結束」，把 App 丟到垃圾桶，再到「系統設定 → 隱私權與安全性」的「輔助使用」與「輸入監控」選取 Keyfold 按「－」。
+- 有加到「系統設定 → 一般 → 登入項目」的話，也從那裡移除。
+- 自行建置時改過 `BUNDLE_ID` 的話，把指令裡的 `local.keyfold` 換成你的 Bundle ID。
+
 ## 需求
 
 - macOS 13 以上
