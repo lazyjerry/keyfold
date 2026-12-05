@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyfold｜macOS 全域文字展開工具</title>
+<meta name="description" content="在任何 App 打出觸發詞，Keyfold 會換成你設定的文字。不連網、不收集資料，支援繁體中文與英文介面。">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>if (typeof HTMLDialogElement === "function") document.documentElement.classList.add("has-dialog");</script>
+<link rel="stylesheet" href="jerry-ui.css">
+<link rel="stylesheet" href="app.css">
+<script src="jerry-ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="40" height="40">Keyfold</a>
+  <div class="top-end"><nav class="chips" aria-label="語言">
+  <a class="chip" href="en/" lang="en" hreflang="en">English</a>
+</nav></div>
+</header>
+<main id="main">
+<section class="card hero">
+  <div>
+    <h1>打縮寫就換成整段文字的 Mac 工具</h1>
+    <p class="lead">在任何 App 打出 ;mail、;sig 這類觸發詞，Keyfold 會刪掉觸發詞並換成你設定的文字。全程在你的 Mac 上處理，不連網。</p>
+    <div class="actions"><a class="btn" href="downloads/Keyfold.dmg">下載 DMG</a><a class="btn secondary" href="#install">安裝步驟</a></div>
+  </div>
+  <img class="hero-media is-icon" src="assets/icon-256.png" alt="Keyfold App 圖示" width="256" height="256">
+</section>
+<ul class="feature-strip" aria-label="功能特點">
+  <li><span>01</span><div><strong>不連網</strong><p>沒有更新檢查、遙測與任何網路連線。</p></div></li>
+  <li><span>02</span><div><strong>避開密碼欄</strong><p>焦點在密碼欄或換了 App 時不會貼上。</p></div></li>
+  <li><span>03</span><div><strong>中英文介面</strong><p>選單與訊息跟隨系統語言。</p></div></li>
+  <li><span>04</span><div><strong>文字檔設定</strong><p>片段寫在一份 YAML，存檔後重新載入。</p></div></li>
+</ul>
+<section class="card accent-violet"><h2>打觸發詞，換成整段文字</h2><p>觸發詞打完的瞬間就會展開，不用再按其他鍵。</p><div class="example" aria-label="展開範例"><span>;mail</span><span aria-hidden="true">→</span><code class="keys">someone@example.com</code></div><div class="example" aria-label="展開範例"><span>;date</span><span aria-hidden="true">→</span><code class="keys">2026-12-05</code></div><div class="example" aria-label="展開範例"><span>;now</span><span aria-hidden="true">→</span><code class="keys">2026-12-05 14:30</code></div></section>
+<section class="card accent-coral" aria-labelledby="install"><h2 id="install">安裝步驟</h2><p>需要 macOS 13 以上，Apple 晶片與 Intel 都能使用。安裝檔經 Apple 公證，下載後可直接開啟。</p><ol class="steps">
+  <li>下載 DMG，打開後把 Keyfold 拖到「應用程式」資料夾。</li>
+  <li>開啟 Keyfold，Menu Bar 會出現鍵盤圖示。</li>
+  <li>到「系統設定 → 隱私權與安全性」開啟「<span class="ui">輔助使用</span>」與「<span class="ui">輸入監控</span>」，Keyfold 偵測到後會自動重新啟動。</li>
+  <li>從 Menu Bar 選「<span class="ui">開啟設定檔</span>」編輯片段，存檔後選「<span class="ui">重新載入設定</span>」。</li>
+</ol></section>
+<aside class="note is-warn">
+  <span class="note-icon" aria-hidden="true">!</span>
+  <div><strong>使用注音、倉頡等輸入法時，預設不展開</strong><ul><li>組字中的按鍵會被輸入法吃掉，回刪的字數對不上，所以預設停用。</li><li>要用觸發詞時切到 ABC；可在鍵盤設定開啟用大寫鎖定鍵切換。</li></ul></div>
+</aside>
+<section class="card accent-blue"><h2>片段寫在一份 YAML 設定檔</h2><p>位置是 <code class="keys">~/.config/keyfold/config.yaml</code>，第一次開啟時會建立範本。</p><dl class="def-list">
+  <dt>trigger<small>觸發詞</small></dt><dd>建議以 ; 或 : 開頭，避免一般打字誤觸。</dd>
+  <dt>replace<small>展開內容</small></dt><dd>可多行，也能插入今天的日期與時間。</dd>
+  <dt>apps<small>依 App 調整</small></dt><dd>遠端桌面等 App 可停用，Electron 類 App 可拉長延遲。</dd>
+</dl></section>
+<aside class="note">
+  <span class="note-icon" aria-hidden="true">⌁</span>
+  <div><strong>你打的字不會離開這台 Mac</strong><p>Keyfold 不連網、沒有帳號與遙測；只在記憶體保留最近幾個字元比對觸發詞，不寫入檔案也不記錄。</p></div>
+</aside>
+</main>
+<footer class="site-foot">
+  <nav>
+    <a href="#install">安裝步驟</a>
+    <a href="en/">English</a>
+  </nav>
+  <p>© 2026 <a href="https://github.com/lazyjerry/">Jerry Lin</a></p>
+</footer>
+</div>
+<img class="jerry-mark" src="jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>

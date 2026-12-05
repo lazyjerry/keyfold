@@ -1,0 +1,28 @@
+# SwiftPM 建置產物
+.build/
+build/
+*.xcodeproj/
+.swiftpm/
+Package.resolved
+# wrangler 本機快取
+.wrangler/
+
+# macOS
+.DS_Store
+
+# 個人設定與機密（設定檔放在 ~/.config，不進版控）
+config.yaml
+*.local.yaml
+*.p12
+*.cer
+*.mobileprovision
+.env
+.env.*
+# 簽章、公證用的金鑰與憑證（例如 notarytool --key 用的 App Store Connect API key）
+*.p8
+*.pem
+*.key
+*.pfx
+*.keychain
+*.keychain-db
+*.certSigningRequest

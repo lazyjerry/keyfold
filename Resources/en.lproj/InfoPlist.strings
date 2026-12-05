@@ -1,0 +1,2 @@
+/* 宣告本 App 支援的語言，讓「系統設定 → 一般 → 語言與地區 → App」可個別指定。 */
+"CFBundleName" = "Keyfold";

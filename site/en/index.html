@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyfold｜Text expander for macOS</title>
+<meta name="description" content="Type a trigger in any app and Keyfold replaces it with your text. Works offline, collects nothing, English and Traditional Chinese UI.">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>if (typeof HTMLDialogElement === "function") document.documentElement.classList.add("has-dialog");</script>
+<link rel="stylesheet" href="../jerry-ui.css">
+<link rel="stylesheet" href="../app.css">
+<script src="../jerry-ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./"><img src="../assets/icon-256.png" alt="" width="40" height="40">Keyfold</a>
+  <div class="top-end"><nav class="chips" aria-label="Language">
+  <a class="chip" href="../" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a>
+</nav></div>
+</header>
+<main id="main">
+<section class="card hero">
+  <div>
+    <h1>Type a short trigger, get the full text</h1>
+    <p class="lead">Type a trigger such as ;mail or ;sig in any app and Keyfold replaces it with your text. Everything runs on your Mac, offline.</p>
+    <div class="actions"><a class="btn" href="../downloads/Keyfold.dmg">Download</a><a class="btn secondary" href="#install">Install</a></div>
+  </div>
+  <img class="hero-media is-icon" src="../assets/icon-256.png" alt="Keyfold app icon" width="256" height="256">
+</section>
+<ul class="feature-strip" aria-label="Features">
+  <li><span>01</span><div><strong>Offline</strong><p>No update checks, no telemetry, no network access.</p></div></li>
+  <li><span>02</span><div><strong>Skips password fields</strong><p>Never pastes into a password field or another app.</p></div></li>
+  <li><span>03</span><div><strong>Two languages</strong><p>Menus and messages follow your system language.</p></div></li>
+  <li><span>04</span><div><strong>Plain-text config</strong><p>Snippets live in one YAML file; save and reload.</p></div></li>
+</ul>
+<section class="card accent-violet"><h2>Type a trigger, get the text</h2><p>Expansion happens the moment you finish the trigger. No extra key needed.</p><div class="example" aria-label="Expansion examples"><span>;mail</span><span aria-hidden="true">→</span><code class="keys">someone@example.com</code></div><div class="example" aria-label="Expansion examples"><span>;date</span><span aria-hidden="true">→</span><code class="keys">2026-12-05</code></div><div class="example" aria-label="Expansion examples"><span>;now</span><span aria-hidden="true">→</span><code class="keys">2026-12-05 14:30</code></div></section>
+<section class="card accent-coral" aria-labelledby="install"><h2 id="install">How to install</h2><p>Requires macOS 13 or later, on Apple silicon or Intel. The installer is notarized by Apple and opens without warnings.</p><ol class="steps">
+  <li>Download the DMG, open it and drag Keyfold to the Applications folder.</li>
+  <li>Open Keyfold. A keyboard icon appears in the menu bar.</li>
+  <li>In System Settings → Privacy & Security, turn on <span class="ui">Accessibility</span> and <span class="ui">Input Monitoring</span>. Keyfold restarts itself once it notices.</li>
+  <li>From the menu bar, choose <span class="ui">Open Config File</span> to edit snippets, save, then choose <span class="ui">Reload Config</span>.</li>
+</ol></section>
+<aside class="note is-warn">
+  <span class="note-icon" aria-hidden="true">!</span>
+  <div><strong>Expansion is off while an input method is active</strong><ul><li>Input methods such as Zhuyin swallow keystrokes while composing, so backspace counts can't be trusted.</li><li>Switch to ABC before typing a trigger; Caps Lock can be set to toggle ABC in Keyboard settings.</li></ul></div>
+</aside>
+<section class="card accent-blue"><h2>Snippets live in one YAML file</h2><p>It's at <code class="keys">~/.config/keyfold/config.yaml</code>; a template is created the first time you open Keyfold.</p><dl class="def-list">
+  <dt>trigger<small>What you type</small></dt><dd>Start with ; or : so normal typing never fires it.</dd>
+  <dt>replace<small>What you get</small></dt><dd>Can span lines and insert today's date and time.</dd>
+  <dt>apps<small>Per-app rules</small></dt><dd>Disable it in remote desktops; give Electron apps longer delays.</dd>
+</dl></section>
+<aside class="note">
+  <span class="note-icon" aria-hidden="true">⌁</span>
+  <div><strong>What you type never leaves your Mac</strong><p>Keyfold works offline with no account or telemetry. It keeps only the last few characters in memory to match triggers, and never writes or logs them.</p></div>
+</aside>
+</main>
+<footer class="site-foot">
+  <nav>
+    <a href="#install">How to install</a>
+    <a href="../">繁體中文</a>
+  </nav>
+  <p>© 2026 <a href="https://github.com/lazyjerry/">Jerry Lin</a></p>
+</footer>
+</div>
+<img class="jerry-mark" src="../jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>
