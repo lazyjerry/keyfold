@@ -13,6 +13,29 @@ Keyfold 是 macOS 上的輕量級全域文字展開工具。在任何輸入框�
 
 以下的 `<owner>` 換成這個 repo 所在的 GitHub 帳號。
 
+### 透過 AI 安裝
+
+把下面這段提示詞貼給 Claude Code、Codex 這類可以執行指令的 AI 工具。它會下載安裝腳本、先讀過內容、檢查需求、在需要時問你，再只執行這個腳本安裝。更新到新版時，同一段提示詞再貼一次即可。
+
+```text
+請幫我在這台 Mac 安裝 Keyfold（macOS 全域文字展開工具），照下列步驟做：
+
+1. 下載安裝腳本：curl -fsSL https://keyfold.jlab-app.cloud/install.sh -o /tmp/keyfold-install.sh
+   先讀過腳本內容，確認它只做檔頭說明的事（下載 DMG、確認 Apple 公證、複製到「應用程式」並開啟），再繼續。
+2. 檢查需求：macOS 13 以上（sw_vers -productVersion）。不符合就停下來告訴我，不要自行安裝其他東西或略過檢查。
+3. 問我：用 pgrep -x Keyfold 看 Keyfold 是否正在執行；正在執行就先問我能不能結束它，我同意才在下一步加 --yes。
+4. 執行：bash /tmp/keyfold-install.sh（我同意結束時加 --yes）。只執行這個腳本，不要修改它，也不要改動下載的 DMG 或 App。
+5. 驗證並回報：執行 spctl -a -vv /Applications/Keyfold.app、pgrep -x Keyfold、ls -l ~/.config/keyfold/config.yaml，回報是否經 Apple 公證、是否正在執行、設定檔是否已建立。
+6. 提醒我：到「系統設定 → 隱私權與安全性」開啟「輔助使用」與「輸入監控」，這一步要我自己操作；Keyfold 偵測到後會自動重新啟動。
+```
+
+不透過 AI 也可以自己跑同一個腳本：
+
+```sh
+curl -fsSL https://keyfold.jlab-app.cloud/install.sh -o /tmp/keyfold-install.sh
+bash /tmp/keyfold-install.sh
+```
+
 ### 下載已公證的版本
 
 1. 到[介紹頁](https://keyfold.jlab-app.cloud)按「下載 DMG」，或到 [Releases](https://github.com/<owner>/keyfold/releases) 下載最新的 `Keyfold-<版本>.dmg`；也可以用 `gh release download --repo <owner>/keyfold --pattern '*.dmg'`
