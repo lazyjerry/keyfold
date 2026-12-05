@@ -25,7 +25,7 @@ site:
 	python3 scripts/build-site.py site
 	python3 $${JERRY_UI:-$$HOME/.ai-global/skills/build-jerry-cloudflare-page/scripts/jerry-ui.py} check site
 
-# 發布介紹頁與公證過的 DMG：make deploy-site CLOUDFLARE_ACCOUNT_ID=<帳號 ID>
+# 發布介紹頁與公證過的 DMG：make deploy-site CLOUDFLARE_ACCOUNT_ID=<帳號 ID> [PAGES_DOMAIN=<自訂網域>]
 deploy-site:
 	./scripts/deploy-site.sh
 

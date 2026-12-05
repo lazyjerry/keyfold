@@ -105,7 +105,7 @@ make app CODESIGN_IDENTITY="憑證名稱"
 
 ```sh
 make site                                              # 依 scripts/build-site.py 重新產生頁面並檢查
-make deploy-site CLOUDFLARE_ACCOUNT_ID=<帳號 ID>        # 附上 build/ 裡公證過的 DMG 一起發布
+make deploy-site CLOUDFLARE_ACCOUNT_ID=<帳號 ID> PAGES_DOMAIN=<自訂網域>   # 附上公證過的 DMG 一起發布，並掛上自訂網域
 ```
 
 改文案改 `scripts/build-site.py` 再 `make site`，不直接改 HTML。`deploy-site` 只接受已公證、已裝訂票證的 DMG，未公證的安裝檔不會被發布出去。
