@@ -48,6 +48,8 @@ echo "==> 組合發布內容 ${DIST}"
 rm -rf "${DIST}"
 mkdir -p "${DIST}/downloads"
 cp -R site/. "${DIST}/"
+# 安裝腳本放在網站根目錄，給「透過 AI 安裝」的提示詞與手動安裝下載
+cp scripts/install.sh "${DIST}/install.sh"
 # 固定檔名給頁面連結；另放一份帶版本號的，方便指名下載特定版本
 cp "${DMG}" "${DIST}/downloads/${APP_NAME}.dmg"
 cp "${DMG}" "${DIST}/downloads/${APP_NAME}-${VERSION}.dmg"
