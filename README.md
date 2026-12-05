@@ -7,14 +7,16 @@ Keyfold 是 macOS 上的輕量級全域文字展開工具。在任何輸入框�
 - 常駐在 Menu Bar，沒有 Dock 圖示
 - 介面支援英文與繁體中文，跟隨系統語言
 
+介紹頁與下載：https://keyfold.jlab-app.cloud
+
 ## 安裝
 
 以下的 `<owner>` 換成這個 repo 所在的 GitHub 帳號。
 
 ### 下載已公證的版本
 
-1. 到 [Releases](https://github.com/<owner>/keyfold/releases) 下載最新的 `Keyfold-<版本>.zip`。repo 是私有的，需要存取權限；也可以用 `gh release download --repo <owner>/keyfold --pattern '*.zip'`
-2. 解壓縮，把 `Keyfold.app` 拖到「應用程式」資料夾
+1. 到[介紹頁](https://keyfold.jlab-app.cloud)按「下載 DMG」，或到 [Releases](https://github.com/<owner>/keyfold/releases) 下載最新的 `Keyfold-<版本>.dmg`；也可以用 `gh release download --repo <owner>/keyfold --pattern '*.dmg'`
+2. 打開 DMG，把 `Keyfold.app` 拖到「應用程式」資料夾
 3. 開啟 App：Menu Bar 出現鍵盤圖示，並跳出權限提示
 4. 到「系統設定 → 隱私權與安全性」開啟「輔助使用」與「輸入監控」（見[權限](#權限)）；Keyfold 偵測到權限後會自動重新啟動
 5. Menu Bar →「開啟設定檔」編輯 `~/.config/keyfold/config.yaml`，存檔後選「重新載入設定」
@@ -101,7 +103,7 @@ make app CODESIGN_IDENTITY="憑證名稱"
 
 ### 介紹頁
 
-`site/` 是發布到 Cloudflare Pages 的介紹頁（繁中首頁與 `en/` 英文頁），用 Jerry UI 元件庫產生，提供公證過的 DMG 下載。
+`site/` 是發布到 Cloudflare Pages 的介紹頁（https://keyfold.jlab-app.cloud ，繁中首頁與 `en/` 英文頁），用 Jerry UI 元件庫產生，提供公證過的 DMG 下載。
 
 ```sh
 make site                                              # 依 scripts/build-site.py 重新產生頁面並檢查
